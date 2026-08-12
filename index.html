@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PortalNews - Notícias de Moçambique</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+<!-- =================================================
+     CABEÇALHO
+================================================= -->
+
+<header class="cabecalho">
+
+    <button
+        class="botao-menu"
+        onclick="abrirMenu()"
+    >
+
+        ☰
+
+        <span>MENU</span>
+
+    </button>
+
+
+    <div class="logo">
+
+        <strong>Portal</strong><span>News</span>
+
+    </div>
+
+
+    <div class="data">
+
+        <span id="dataAtual"></span>
+
+    </div>
+
+
+    <div class="pesquisa">
+
+        <input
+            type="text"
+            id="campoPesquisa"
+            placeholder="Pesquisar notícias..."
+        >
+
+        <button
+            onclick="pesquisar()"
+        >
+
+            🔍
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =================================================
+     MENU LATERAL
+================================================= -->
+
+<aside
+    id="menuLateral"
+    class="menu-lateral"
+>
+
+    <button
+        class="fechar-menu"
+        onclick="fecharMenu()"
+    >
+
+        ✕
+
+    </button>
+
+
+    <h2>PortalNews</h2>
+
+
+    <a
+        href="#"
+        onclick="carregarNoticias('todas'); fecharMenu(); return false;"
+    >
+
+        📰 Todas
+
+    </a>
+
+
+    <a
+        href="#"
+        onclick="carregarNoticias('mocambique'); fecharMenu(); return false;"
+    >
+
+        🇲🇿 Moçambique
+
+    </a>
+
+
+    <a
+        href="#"
+        onclick="carregarNoticias('internacional'); fecharMenu(); return false;"
+    >
+
+        🌍 Internacional
+
+    </a>
+
+
+    <a
+        href="#"
+        onclick="carregarNoticias('desporto'); fecharMenu(); return false;"
+    >
+
+        ⚽ Desporto
+
+    </a>
+
+
+    <a
+        href="#"
+        onclick="carregarNoticias('tecnologia'); fecharMenu(); return false;"
+    >
+
+        💻 Tecnologia
+
+    </a>
+
+
+    <a
+        href="#"
+        onclick="carregarNoticias('entretenimento'); fecharMenu(); return false;"
+    >
+
+        🎬 Entretenimento
+
+    </a>
+
+
+    <a
+        href="#"
+        onclick="carregarNoticias('economia'); fecharMenu(); return false;"
+    >
+
+        💰 Economia
+
+    </a>
+
+
+    <hr>
+
+
+    <a href="login.html">
+
+        🔐 Área do administrador
+
+    </a>
+
+</aside>
+
+
+<div
+    id="fundoMenu"
+    class="fundo-menu"
+    onclick="fecharMenu()"
+></div>
+
+
+<!-- =================================================
+     CONTEÚDO
+================================================= -->
+
+<main class="container">
+
+
+    <!-- =================================================
+         DESTAQUE
+    ================================================= -->
+
+    <section class="destaque">
+
+        <div
+            id="noticiaDestaque"
+            class="destaque-principal"
+        >
+
+            <div class="carregando">
+
+                📰 Carregando notícias...
+
+            </div>
+
+        </div>
+
+
+        <div class="destaques-laterais">
+
+            <div class="mini-destaque">
+
+                <span>PortalNews</span>
+
+                <h3>
+
+                    Notícias de Moçambique
+
+                </h3>
+
+                <button
+                    onclick="carregarNoticias('mocambique')"
+                >
+
+                    Ver notícias
+
+                </button>
+
+            </div>
+
+
+            <div class="mini-destaque">
+
+                <span>PortalNews</span>
+
+                <h3>
+
+                    Notícias Internacionais
+
+                </h3>
+
+                <button
+                    onclick="carregarNoticias('internacional')"
+                >
+
+                    Ver notícias
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         CATEGORIAS
+    ================================================= -->
+
+    <section class="categorias">
+
+        <button
+            onclick="carregarNoticias('mocambique')"
+        >
+
+            🇲🇿
+            <span>MOÇAMBIQUE</span>
+
+        </button>
+
+
+        <button
+            onclick="carregarNoticias('internacional')"
+        >
+
+            🌍
+            <span>INTERNACIONAL</span>
+
+        </button>
+
+
+        <button
+            onclick="carregarNoticias('desporto')"
+        >
+
+            ⚽
+            <span>DESPORTO</span>
+
+        </button>
+
+
+        <button
+            onclick="carregarNoticias('tecnologia')"
+        >
+
+            💻
+            <span>TECNOLOGIA</span>
+
+        </button>
+
+
+        <button
+            onclick="carregarNoticias('entretenimento')"
+        >
+
+            🎬
+            <span>ENTRETENIMENTO</span>
+
+        </button>
+
+
+        <button
+            onclick="carregarNoticias('economia')"
+        >
+
+            💰
+            <span>ECONOMIA</span>
+
+        </button>
+
+    </section>
+
+
+    <!-- =================================================
+         NOTÍCIAS
+    ================================================= -->
+
+    <div class="layout">
+
+
+        <section class="conteudo">
+
+            <h2
+                id="tituloNoticias"
+                class="titulo-secao"
+            >
+
+                📰 Últimas Notícias
+
+            </h2>
+
+
+            <div
+                id="listaNoticias"
+                class="lista-noticias"
+            >
+
+                <p>
+
+                    Carregando notícias...
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LATERAL DIREITA
+        ================================================= -->
+
+        <aside class="barra-direita">
+
+            <div class="caixa-admin">
+
+                <div class="icone-plus">
+
+                    +
+
+                </div>
+
+
+                <h2>
+
+                    Área Administrativa
+
+                </h2>
+
+
+                <p>
+
+                    Publique notícias,
+                    informações e comunicados
+                    no PortalNews.
+
+                </p>
+
+
+                <a
+                    href="login.html"
+                    class="botao-admin"
+                >
+
+                    🔐 Entrar como administrador
+
+                </a>
+
+            </div>
+
+
+            <div class="caixa">
+
+                <h2>
+
+                    📰 Mais lidas
+
+                </h2>
+
+                <ol>
+
+                    <li>
+                        Notícias de Moçambique
+                    </li>
+
+                    <li>
+                        Notícias internacionais
+                    </li>
+
+                    <li>
+                        Desporto
+                    </li>
+
+                    <li>
+                        Tecnologia
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- =================================================
+     RODAPÉ
+================================================= -->
+
+<footer>
+
+    <div class="logo">
+
+        <strong>Portal</strong><span>News</span>
+
+    </div>
+
+
+    <p>
+
+        © 2026 PortalNews.
+        Todos os direitos reservados.
+
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

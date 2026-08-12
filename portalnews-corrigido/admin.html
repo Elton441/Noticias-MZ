@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Painel Administrativo - PortalNews</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+<header class="admin-header">
+
+    <div class="logo">
+        <strong>Portal</strong><span>News</span>
+    </div>
+
+    <h2>Painel Administrativo</h2>
+
+    <button onclick="sair()">
+        🚪 Sair
+    </button>
+
+</header>
+
+
+<main class="admin-container">
+
+    <!-- =================================================
+         FORMULÁRIO DE PUBLICAÇÃO
+    ================================================= -->
+
+    <section class="formulario-noticia">
+
+        <h2>Publicar Nova Notícia</h2>
+
+        <form id="formNoticia">
+
+            <label for="titulo">Título</label>
+            <input
+                type="text"
+                id="titulo"
+                placeholder="Título da notícia"
+                required
+            >
+
+            <label for="categoria">Categoria</label>
+            <select id="categoria" required>
+                <option value="mocambique">Moçambique</option>
+                <option value="internacional">Internacional</option>
+                <option value="desporto">Desporto</option>
+                <option value="tecnologia">Tecnologia</option>
+                <option value="entretenimento">Entretenimento</option>
+                <option value="economia">Economia</option>
+            </select>
+
+            <label for="autor">Autor</label>
+            <input
+                type="text"
+                id="autor"
+                placeholder="Nome do autor"
+                value="Redação PortalNews"
+                required
+            >
+
+            <label for="descricao">Resumo</label>
+            <textarea
+                id="descricao"
+                placeholder="Resumo curto da notícia"
+                required
+            ></textarea>
+
+            <label for="conteudo">Conteúdo</label>
+            <textarea
+                id="conteudo"
+                placeholder="Texto completo da notícia"
+                rows="8"
+                required
+            ></textarea>
+
+            <label for="imagem">URL da imagem</label>
+            <input
+                type="text"
+                id="imagem"
+                placeholder="https://..."
+            >
+
+            <button
+                type="submit"
+                class="botao-publicar"
+            >
+                Publicar
+            </button>
+
+        </form>
+
+        <p id="mensagemAdmin" class="mensagem"></p>
+
+    </section>
+
+
+    <!-- =================================================
+         NOTÍCIAS PUBLICADAS
+    ================================================= -->
+
+    <section class="noticias-admin">
+
+        <h2>Notícias Publicadas</h2>
+
+        <div id="listaAdmin">
+            <p>Carregando notícias...</p>
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="admin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Notícia - PortalNews</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+<header class="cabecalho">
+
+    <a
+        href="index.html"
+        class="logo"
+    >
+
+        <strong>Portal</strong><span>News</span>
+
+    </a>
+
+</header>
+
+
+<main class="pagina-noticia">
+
+    <article
+        id="conteudoNoticia"
+        class="artigo-completo"
+    >
+
+        Carregando notícia...
+
+    </article>
+
+</main>
+
+
+<footer>
+
+    <p>
+
+        © 2026 PortalNews
+
+    </p>
+
+</footer>
+
+
+<script>
+
+const noticiaJSON =
+    sessionStorage.getItem(
+        "noticiaSelecionada"
+    );
+
+
+const area =
+    document.getElementById(
+        "conteudoNoticia"
+    );
+
+
+if (!noticiaJSON) {
+
+    area.innerHTML = `
+
+        <h1>Notícia não encontrada</h1>
+
+        <a href="index.html">
+
+            Voltar
+
+        </a>
+
+    `;
+
+} else {
+
+    const noticia =
+        JSON.parse(
+            noticiaJSON
+        );
+
+
+    const imagem =
+        noticia.imagem ||
+        "https://placehold.co/1000x500?text=PortalNews";
+
+
+    area.innerHTML = `
+
+        <span class="fonte">
+
+            ${noticia.fonte || "PortalNews"}
+
+        </span>
+
+
+        <h1>
+
+            ${escapar(
+                noticia.titulo
+            )}
+
+        </h1>
+
+
+        <div class="meta">
+
+            ${noticia.autor || ""}
+
+            |
+
+            ${formatarData(
+                noticia.data
+            )}
+
+        </div>
+
+
+        <img
+            class="imagem-artigo"
+            src="${imagem}"
+            onerror="
+                this.src='https://placehold.co/1000x500?text=PortalNews'
+            "
+        >
+
+
+        <p class="resumo">
+
+            ${escapar(
+                noticia.descricao
+            )}
+
+        </p>
+
+
+        <div class="texto-artigo">
+
+            ${formatarConteudo(
+                noticia.conteudo ||
+                noticia.descricao
+            )}
+
+        </div>
+
+
+        ${
+            noticia.externa &&
+            noticia.link
+                ? `
+                    <p class="fonte-original">
+
+                        Fonte original:
+                        ${escapar(
+                            noticia.fonte
+                        )}
+
+                    </p>
+                `
+                : ""
+        }
+
+
+        <a
+            href="index.html"
+            class="voltar"
+        >
+
+            ← Voltar para notícias
+
+        </a>
+
+    `;
+
+}
+
+
+function escapar(texto) {
+
+    return String(
+        texto || ""
+    )
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function formatarConteudo(
+    texto
+) {
+
+    return escapar(
+        texto
+    )
+        .split(/\n+/)
+        .filter(
+            p => p.trim()
+        )
+        .map(
+            p =>
+                `<p>${p}</p>`
+        )
+        .join("");
+
+}
+
+
+function formatarData(
+    data
+) {
+
+    if (!data) {
+        return "";
+    }
+
+
+    const d =
+        new Date(data);
+
+
+    if (
+        isNaN(
+            d.getTime()
+        )
+    ) {
+
+        return "";
+    }
+
+
+    return d.toLocaleDateString(
+        "pt-PT"
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login - PortalNews</title>
+
+    
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+    
+
+</head>
+
+<body class="pagina-login">
+
+    <div class="login-box">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <strong>Portal</strong><span>News</span>
+
+        </div>
+
+
+        <!-- TÍTULO -->
+        <h1>
+            Área do Administrador
+        </h1>
+
+
+        <!-- FORMULÁRIO -->
+        <form id="formLogin">
+
+            <!-- USUÁRIO -->
+            <label for="usuario">
+                Usuário
+            </label>
+
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Digite o usuário"
+                autocomplete="username"
+                required
+            >
+
+
+            <!-- SENHA -->
+            <label for="senha">
+                Senha
+            </label>
+
+            <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite a senha"
+                autocomplete="current-password"
+                required
+            >
+
+
+            <!-- BOTÃO -->
+            <button
+                type="submit"
+                id="btnEntrar"
+            >
+                🔐 Entrar
+            </button>
+
+            
+
+        </form>
+
+
+        <!-- MENSAGEM -->
+        <p
+            id="mensagemLogin"
+            class="mensagem"
+        ></p>
+
+
+        <!-- VOLTAR -->
+        <a href="/index.html">
+            ← Voltar para o PortalNews
+        </a>
+
+    </div>
+
+
+    <!-- JAVASCRIPT DO LOGIN -->
+    <script src="login.js"></script>
+
+</body>
+
+</html>
+
